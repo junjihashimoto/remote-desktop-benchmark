@@ -3,7 +3,7 @@
 # (so the three repetitions are interleaved in time, not one method's runs
 # bunched together). 20 s measured after 5 s warm-up for every client.
 # Usage: run-all.sh REP [METHODS] [OUTDIR]
-#   METHODS default "aether vnc shadow weston" (also: aether-video, xrdp, grd)
+#   METHODS default "aether vnc shadow weston" (also: aether-video, xrdp, grd, voxl)
 #   OUTDIR  default ../results/raw
 set -uo pipefail
 D=$(cd "$(dirname "$0")" && pwd)
@@ -22,6 +22,7 @@ for M in $METHODS; do
     weston) bash "$D/run-rdp.sh" "$OUT" "$RUNS" "$REP" weston "rfx legacy" 20 5 ;;
     xrdp) bash "$D/run-xrdp.sh" "$OUT" "$RUNS" "$REP" "gfx-rfx legacy" 20 5 ;;
     grd) bash "$D/run-grd.sh" "$OUT" mutter "$RUNS" "$REP" measure 20 5 ;;
+    voxl) bash "$D/run-voxl.sh" "$OUT" "$RUNS" "$REP" 20 5 ;;
   esac
 done
 echo "rep $REP end $(date -u +%FT%TZ) load $(cut -d' ' -f1-3 /proc/loadavg)" >> "$OUT/runs.log"
