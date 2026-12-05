@@ -1,6 +1,6 @@
 # remote-desktop-benchmark
 
-Remote desktop frame-rate benchmark: aether vs VNC vs RDP with a full-screen video.
+Remote desktop frame-rate benchmark: aether vs voxl vs VNC vs RDP with a full-screen video.
 
 How many frames of a full-screen video actually reach the client's screen,
 for several remote desktops on one Linux machine, over loopback, with
@@ -46,6 +46,7 @@ Clip at 30 fps / clip at 60 fps. Median of 3 runs.
 |---|---|---|---|
 | **aether**, default (Auto/High; VP8 → WebCodecs in Chromium) | 29.9 / 52.3 | 29.9 / 47.6 | 25.2 / 25.0 |
 | **aether**, stream mode "Video" (High) ¹ | 29.9 / 53.0 | 29.9 / 48.2 | 29.8 / 34.0 |
+| **voxl** 0.4.1, defaults (x264 ultrafast, H.264 → WebCodecs in Chromium) ⁸ | 30.0 / 60.0 | 30.0 / 59.8 | 29.3 / 54.2 |
 | VNC: TigerVNC Xvnc + vncviewer (defaults: Tight/JPEG, auto quality) | 30.0 / 59.7 | 29.5 / 35.7 | 18.7 / 18.8 |
 | VNC: Xvnc, Raw encoding (own RFB client) ² | 30.0 / 59.9 | 30.0 / 59.0 | 29.5 / 36.3 |
 | VNC: Xvnc, ZRLE encoding (own RFB client) | 12.9 / 12.9 | 4.2 / 4.3 | 2.2 / 2.2 |
@@ -82,20 +83,24 @@ graphics pipeline with RemoteFX progressive in both rows (its log says
 ⁷ The login for xrdp with xorgxrdp could not be set up in the test
 environment (PAM rejected the test user's password). `scripts/run-xorgxrdp.sh`
 is ready for a new attempt.
+⁸ Measured later the same day (load average 4.7–10.8, in the range of the
+main runs). voxl's page receives more frames than the clip has (see below);
+repeated pictures are not counted.
 
 ## Results: bandwidth and CPU (clip at 60 fps, medians)
 
 MB/s = 10^6 bytes/s that the server sent. CPU = % of one core (more than 100
 means several threads). "Server" is the remote desktop server only, not mpv:
-aether compositor + daemon; Xvnc; weston; mutter + gnome-remote-desktop-daemon;
-Xvfb + freerdp-shadow-cli; Xvnc + xrdp. "Client" is the client process tree:
-for aether, headless Chromium (all processes); for native clients, the viewer
-plus the Xvfb it draws into.
+aether compositor + daemon; Xvfb + voxl; Xvnc; weston; mutter +
+gnome-remote-desktop-daemon; Xvfb + freerdp-shadow-cli; Xvnc + xrdp. "Client"
+is the client process tree: for aether and voxl, headless Chromium (all
+processes); for native clients, the viewer plus the Xvfb it draws into.
 
 | Method | 640×480: MB/s, server, client | 1280×720 | 1920×1080 |
 |---|---|---|---|
 | aether default | 0.95, 78 %, 70 % | 1.72, 154 %, 108 % | 1.97, 177 %, 107 % |
 | aether "Video" | 0.96, 79 %, 71 % | 1.72, 160 %, 118 % | 1.12, 152 %, 133 % |
+| voxl | 1.65, 64 %, 44 % | 3.70, 145 %, 62 % | 5.13, 222 %, 80 % |
 | VNC vncviewer (Tight/JPEG) | 7.1, 49 %, 55 % | 9.3, 81 %, 81 % | 14.5, 88 %, 95 % |
 | VNC Raw | 62, 19 %, 12 % | 170, 55 %, 31 % | 246, 74 %, 39 % |
 | VNC ZRLE | 6.5, 87 %, 25 % | 4.8, 94 %, 26 % | 6.1, 97 %, 29 % |
@@ -110,25 +115,40 @@ plus the Xvfb it draws into.
 | *xrdp → Xvnc proxy* `-gfx` | 20.4, 77 %, 113 % | 16.7, 110 %, 108 % | 17.2, 132 %, 104 % |
 
 At 30 fps aether sends 0.77 / 1.22 / 1.97 MB/s (about 6 / 10 / 16 Mbit/s),
-and 1.07 MB/s at 1080p in Video mode. The full tables (both clip rates, p95
+and 1.07 MB/s at 1080p in Video mode; voxl sends 0.99 / 2.62 / 4.11 MB/s
+(about 8 / 21 / 33 Mbit/s). The full tables (both clip rates, p95
 gap between new pictures, mpv's CPU, the range over the runs, load average)
 are in [`results/summary-table.md`](results/summary-table.md).
 
 ## What the numbers say
 
-* **640×480 is easy for almost everyone.** At 60 fps, VNC (Tight/JPEG or
-  Raw), weston RemoteFX and GNOME Remote Desktop show 58–60; aether 52–53.
+* **640×480 is easy for almost everyone.** At 60 fps, voxl, VNC (Tight/JPEG
+  or Raw), weston RemoteFX and GNOME Remote Desktop show 58–60; aether 52–53.
   The exceptions are ZRLE, H.264 in FreeRDP shadow, weston without RemoteFX
   and the xrdp proxy.
-* **At 720p60 and 1080p nothing gets 60.** At 1080p60: Raw VNC 36 (at
-  250 MB/s), aether Video mode 34, weston RemoteFX 31, GNOME Remote Desktop
-  22–26, aether default 25, TigerVNC's viewer 19, FreeRDP shadow 18 (it
-  never goes above ~32 fps here).
+* **voxl is the only method near 60 at 720p and 1080p.** It shows 59.8 at
+  720p60 and 54.2 at 1080p60, with less server CPU than weston RemoteFX or
+  GNOME Remote Desktop (2.2 cores at 1080p60, Xvfb included) and 0.8 cores of
+  client CPU in Chromium.
+* **Apart from voxl, nothing gets 60 at 720p60 and 1080p.** At 1080p60: Raw
+  VNC 36 (at 250 MB/s), aether Video mode 34, weston RemoteFX 31, GNOME
+  Remote Desktop 22–26, aether default 25, TigerVNC's viewer 19, FreeRDP
+  shadow 18 (it never goes above ~32 fps here).
+* **voxl sends more frames than the clip has.** Its page receives about
+  55–60 frames/s with the 30 fps clip and about 67/s with the 60 fps clip at
+  480p and 720p (`written_per_s` in the raw files). Repeats of a frame number
+  are not counted as shown frames, but they cost bandwidth and CPU, so its
+  30 fps MB/s are close to its 60 fps ones. A likely cause, not verified: voxl
+  encodes on X damage, and mpv's x11 output may draw one picture in more than
+  one piece, which then goes out as two encoded frames.
 * **Bandwidth is where aether differs most.** It stays at 6–16 Mbit/s at every
-  size (a fixed bitrate target). The others that keep up send 5–15× more:
-  weston RemoteFX 6–15 MB/s, GNOME Remote Desktop 7–12 MB/s, vncviewer
-  3.5–14.5 MB/s, Raw 33–250 MB/s. On loopback that costs nothing; on a home
-  uplink or Wi-Fi they would drop far below these numbers.
+  size (a fixed bitrate target). voxl sends 2–3× that (13–41 Mbit/s at 60 fps).
+  At 1080p60 about 41 Mbit/s arrived, above voxl's nominal 30 Mbit/s
+  adaptive-bitrate ceiling: on loopback it ran past it. The others that keep
+  up send 5–15× aether's rate: weston RemoteFX 6–15 MB/s, GNOME Remote
+  Desktop 7–12 MB/s, vncviewer 3.5–14.5 MB/s, Raw 33–250 MB/s. On loopback
+  that costs nothing; on a home uplink or Wi-Fi they would drop far below
+  these numbers.
 * **Where the limits come from** (from the CPU columns): aether at 1080p by
   its single VP8 encode per frame (Video mode encodes fewer pixels); vncviewer
   by Xvnc's Tight/JPEG encoding plus the client's decoding (each near one
@@ -154,6 +174,49 @@ the available ffmpeg build; one row per sample is also far cheaper.)
   window (the remote "screen") is exactly W×H (checked: decoded frame sizes
   640×480, 1280×720, 1920×1080). VP8 (libvpx), WebSocket transport, WebCodecs
   decode, quality High (6 Mbit/s target).
+* **voxl** (`run-voxl.sh`, `voxl-probe.mjs`):
+  [voxl](https://github.com/tembo/voxl) 0.4.1 (commit
+  `cafffbd912ccafda7e30ec36219761ce741b4c69`) streams an X11 display as H.264
+  (x264) over one WebSocket to its own web page, which decodes with
+  WebCodecs.
+  - **Build**: `nix-shell --arg withRust true --run "cargo build --release"`
+    in its repository, which provides Rust, libyuv, Opus, PulseAudio, esbuild
+    and x264 with voxl's patches (`x264.nix`: macroblocks marked unchanged in
+    the damage map are skipped; the output is bit-identical to stock x264's).
+    This is voxl's default build.
+  - **Server**: Xvfb at the size with `-shmem`, as voxl's README recommends
+    (voxl reads the framebuffer without copying); voxl's patched Xvfb was not
+    used. `voxl --addr=127.0.0.1 --port=20506 --audio-enabled=false
+    --enable-clipboard=false`; audio and clipboard are off because there is
+    no PulseAudio server here, and neither touches video. Video settings are
+    all defaults: preset ultrafast, CRF 24, 60 fps cap, adaptive bitrate
+    2–30 Mbit/s, 3 encoder threads, one stripe. No scaling: its log says
+    "capturing W×H @ 60 fps" at every size
+    (`results/raw/voxl-log-notes.txt`), the decoded frames are exactly W×H,
+    and dynamic resize is off by default. Login with a throwaway random
+    password per invocation (`VOXL_PASSWORD`), added to the page URL like
+    voxl's sign-in link. mpv plays on the Xvfb as for FreeRDP shadow.
+  - **Client**: voxl's own page in headless Chromium (the same build as for
+    aether), driven over the DevTools protocol, viewport W×H, so voxl lays
+    the desktop out at scale 1. voxl's worker decodes each frame and passes
+    it to the page, which on Chromium writes it to a
+    `MediaStreamTrackGenerator` feeding a `<video>` (at most one write in
+    flight; a newer frame replaces a waiting one). The probe hooks
+    `WritableStreamDefaultWriter.prototype.write`, so it sees exactly the
+    frames written to that track, i.e. handed to the screen. For each one it
+    clones the `VideoFrame`, copies out (`copyTo`) a 2-pixel-high band of the
+    luma plane through the bar code, and decodes the frame number with the
+    same cell layout and thresholds as the other probes. Like aether's
+    probe, it reads the decoded frame at hand-off to the display, not the
+    `<video>` element's composited output.
+  - **No synthetic input**: voxl forwards the pointer to the desktop, and
+    moving the pointer makes mpv show its on-screen controller over the bar
+    code (found in a test before any measured run).
+  - Bandwidth agrees with the byte rate voxl's page reports
+    (`window.voxlStats.kbps`, saved as `voxl_stats` in the raw files), e.g.
+    5.13 MB/s vs 41.4 Mbit/s at 1080p60. voxl's own capture-to-send time
+    (`pipeMs`) was 11 / 18 / 43 ms at 480p / 720p / 1080p60; it is only in the
+    raw files, since latency was not measured for the other methods.
 * **VNC** (`run-vnc.sh`): TigerVNC `Xvnc` at the size, `-SecurityTypes None
   -localhost -interface 127.0.0.1`, default `FrameRate` (60).
   - **vncviewer**: TigerVNC's viewer with default settings (AutoSelect →
@@ -211,11 +274,13 @@ the available ffmpeg build; one row per sample is also far cheaper.)
 * CPU: Intel Xeon E5-1650 v2 (6 cores / 12 threads, 3.5 GHz, 2013). No GPU
   used anywhere: software encode, decode and drawing on both sides.
 * Measured 2026-12-05. Load average during the runs: 3–14 for the main runs,
-  7–9 for xrdp, 10–18 for GNOME Remote Desktop (the machine is shared with
+  7–9 for xrdp, 10–18 for GNOME Remote Desktop, 4.7–10.8 for voxl (the machine is shared with
   other work; no other benchmark ran at the same time). Per-run load is in
   the raw files and `results/raw/runs.log`.
 * Every run ran under a memory limit.
 * aether: a development build; libvpx 1.16.0.
+* voxl 0.4.1, commit `cafffbd912ccafda7e30ec36219761ce741b4c69`, built with
+  its own `nix-shell` (patched x264).
 * TigerVNC 1.16.2 (Xvnc, vncviewer); FreeRDP 3.32.0 (xfreerdp,
   freerdp-shadow-cli); weston 15.0.1; GNOME Remote Desktop 50.2 with mutter
   50.5; xrdp 0.10.6.1; X.Org server 21.1.24 (Xvfb); mpv 0.41.0; ffmpeg 8.1.3;
@@ -243,6 +308,13 @@ the available ffmpeg build; one row per sample is also far cheaper.)
 * **xrdp with xorgxrdp was not measured.** The login could not be set up in
   the test environment. The xrdp → Xvnc proxy rows add a hop and are not
   representative of xrdp.
+* **voxl ran on Xvfb with `-shmem` and its patched x264**, its documented
+  setup and default build. FreeRDP shadow, the other Xvfb-based server, ran
+  on a plain Xvfb. With stock x264 the encode would cost more CPU for small
+  changes; for this full-screen clip, where every macroblock changes, the
+  patches should matter little. Its ~41 Mbit/s at 1080p60 would meet its
+  adaptive bitrate on a real link; its README reports 60 fps at 5–10 Mbit/s,
+  which was not tested here.
 * **GNOME Remote Desktop ran in a user + network namespace without a GPU**
   (see the setup above), and on a busier machine than the main runs.
 * **Different players and measurement points.** mpv uses `--vo=wlshm` on
@@ -272,17 +344,20 @@ the available ffmpeg build; one row per sample is also far cheaper.)
   - `make-clips.sh`: the six test clips into `clips/` (about 1.2 GB, not in
     the repository).
   - `run-all.sh REP [METHODS]`: one repetition of the methods
-    (`aether aether-video vnc shadow weston xrdp grd`).
-  - `run-aether.sh` + `aether-probe.mjs`, `run-vnc.sh` + `rfbprobe.mjs`,
+    (`aether aether-video vnc shadow weston xrdp grd voxl`).
+  - `run-aether.sh` + `aether-probe.mjs`, `run-voxl.sh` + `voxl-probe.mjs`,
+    `run-vnc.sh` + `rfbprobe.mjs`,
     `run-rdp.sh`, `run-xrdp.sh`, `run-grd.sh` + `netns.sh` +
     `grd-session.sh` + `grduser.c`, `run-xorgxrdp.sh` + `clips-public.sh` +
     `xfreerdp-pass.sh`: the runners.
   - `capfps.py` (bar code from an X screen), `sampler.py` (CPU and bytes),
     `summarize.py` (medians), `xshot.py` (PNG screenshot of an X display,
     for checking a setup by eye), `common.sh` (shared settings).
-* `results/raw/`: one JSON per run (`*-rN.json` for aether, otherwise
-  `*.probe.json` + `*.sampler.json`), client logs, `runs.log`, `versions-*.txt`,
-  `summary.json`. Build-time store paths were removed from
+* `results/raw/`: one JSON per run (`*-rN.json` for aether and voxl,
+  otherwise `*.probe.json` + `*.sampler.json`), client logs, `runs.log`,
+  `versions-*.txt`, `voxl-log-notes.txt`, `summary.json`. The voxl JSONs also
+  carry a `read_debug` field (a bar-code read check from the original runs;
+  the published probe no longer writes it). Build-time store paths were removed from
   `versions-xrdp.txt`.
 * `results/summary-table.md`: `scripts/summarize.py results/raw` output.
 
@@ -307,6 +382,8 @@ nixpkgs#mutter nixpkgs#pipewire nixpkgs#wireplumber nixpkgs#dbus` and
 * `MESA`: a Mesa install for GNOME Remote Desktop's software GL, if the host
   has no system GL driver path.
 * `AETHER_BIN` (required for aether), `AETHER_LIBVPX`, `CHROMIUM`.
+* `VOXL_BIN` (required for voxl): a voxl build (see the setup above); voxl
+  also needs `curl` on `PATH`.
 * `RDP_PASSWORD_FILE` (required for xorgxrdp), `GRD_PASSWORD_FILE`
   (optional; otherwise a random throwaway). Passwords are read from files
   and never printed.
