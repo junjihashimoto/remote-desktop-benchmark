@@ -1,0 +1,97 @@
+[17:38:46:264] [2712919:00296557] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Using /p is insecure
+[17:38:46:264] [2712919:00296557] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Passing credentials or secrets via command line might expose these in the process list
+[17:38:46:264] [2712919:00296557] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Consider using one of the following (more secure) alternatives:
+[17:38:46:264] [2712919:00296557] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /args-from: pipe in arguments from stdin, file, file descriptor or environment variable
+[17:38:46:264] [2712919:00296557] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /from-stdin pass the credential via stdin
+[17:38:46:264] [2712919:00296557] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - set environment variable FREERDP_ASKPASS to have a gui tool query for credentials
+[17:38:46:269] [2712919:0029656c] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]:     : keycode: 0x08 -> no RDP scancode found
+[17:38:46:269] [2712919:0029656c] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]: ZEHA: keycode: 0x5d -> no RDP scancode found
+[17:38:46:327] [2712919:0029656c] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5e21d118e290]: *************************************************
+[17:38:46:327] [2712919:0029656c] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5e21d118e290]: This build is using [runtime-check] build options:
+[17:38:46:327] [2712919:0029656c] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5e21d118e290]: * 'WITH_VERBOSE_WINPR_ASSERT=ON'
+[17:38:46:327] [2712919:0029656c] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5e21d118e290]: *
+[17:38:46:327] [2712919:0029656c] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5e21d118e290]: [runtime-check] build options might slow down the application
+[17:38:46:327] [2712919:0029656c] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5e21d118e290]: *************************************************
+[17:38:46:369] [2712919:0029656c] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Certificate not checked, /cert:ignore in use.
+[17:38:46:369] [2712919:0029656c] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] This prevents MITM attacks from being detected!
+[17:38:46:369] [2712919:0029656c] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Avoid using this unless in a secure LAN (=no internet) environment
+[17:38:48:567] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:49:913] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:51:214] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:51:481] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:52:176] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:52:424] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:53:254] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:53:852] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:55:751] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:56:488] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:56:745] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:57:600] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:58:917] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:38:59:906] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:00:146] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:01:311] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:01:573] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:02:558] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:02:761] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:03:695] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:03:973] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:05:201] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:05:477] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:05:484] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:05:502] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:05:507] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:05:514] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:05:528] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:492] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:502] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:509] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:524] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:829] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:843] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:853] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:859] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:865] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:877] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:885] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:904] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:08:923] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:189] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:196] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:209] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:224] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:231] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:248] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:257] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:288] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:304] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:606] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:621] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:630] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:638] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:651] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:661] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:687] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:09:707] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:13:407] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:13:414] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:13:424] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:13:433] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:13:441] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:13:451] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:13:696] [2712919:0029658a] [WARN][com.freerdp.codec] - [openh264_decompress]: DecodeFrame2 iBufferStatus: 0
+[17:39:14:397] [2712919:00296557] [ERROR][com.freerdp.utils.signal] - [fsig_term_handler]: Caught signal 'Terminated' [15]
+[17:39:14:397] [2712919:00296557] [ERROR][com.freerdp.core] - [freerdp_abort_connect_context]: ERRCONNECT_CONNECT_CANCELLED [0x0002000B]
+fuse: writing device: Bad file descriptor
+[17:39:14:404] [2712919:0029656c] [WARN][com.freerdp.client.common.cliprdr.file] - [cliprdr_file_session_terminate]: winpr_PathFileExists(/tmp/com.freerdp.client.cliprdr.2712919) failed
+[17:39:14:405] [2712919:0029656c] [WARN][com.freerdp.client.x11] - [xf_Pointer_get_window]: xf_Pointer: Invalid window
+[17:38:46:385] [2712919:0029656c] [INFO][com.freerdp.gdi] - [gdi_init_ex]: Local framebuffer format  PIXEL_FORMAT_BGRX32
+[17:38:46:386] [2712919:0029656c] [INFO][com.freerdp.gdi] - [gdi_init_ex]: Remote framebuffer format PIXEL_FORMAT_BGRA32
+[17:38:46:398] [2712919:0029656c] [INFO][com.freerdp.channels.rdpsnd.client] - [rdpsnd_load_device_plugin]: [static] Loaded fake backend for rdpsnd
+[17:38:46:398] [2712919:0029656c] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel ainput
+[17:38:46:398] [2712919:0029656c] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel rdpgfx
+[17:38:46:398] [2712919:0029656c] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel disp
+[17:38:46:398] [2712919:0029656c] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel rdpsnd
+[17:39:14:397] [2712919:00296557] [INFO][com.freerdp.core] - [sig_abort_connect]: Signal Terminated [15], terminating session 0x5e21d118e290
+[17:39:14:397] [2712919:00296557] [INFO][com.freerdp.client.common.cliprdr.file] - [fuse_abort]: signal Terminated [15] aborting session
+[17:39:14:397] [2712919:0029656c] [INFO][com.freerdp.client.common] - [client_auto_reconnect_ex]: Network disconnect!

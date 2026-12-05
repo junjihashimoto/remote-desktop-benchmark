@@ -1,0 +1,20 @@
+rep 1 start 2026-12-05T08:18:33Z load 5.12 5.78 5.97
+aether rep 1 start 08:18:33 load 5.12
+vnc rep 1 start 08:21:48 load 11.58
+shadow rep 1 start 08:30:40 load 9.95
+weston rep 1 start 08:40:17 load 14.04
+rep 1 end 2026-12-05T08:47:11Z load 9.74 9.66 8.84
+rep 2 start 2026-12-05T08:50:03Z load 2.91 6.68 7.84
+aether rep 2 start 08:50:03 load 2.91
+aether-video rep 2 start 08:53:18 load 8.72
+vnc rep 2 start 08:56:32 load 9.80
+shadow rep 2 start 09:05:25 load 8.06
+weston rep 2 start 09:15:01 load 9.50
+rep 2 end 2026-12-05T09:21:54Z load 8.82 8.25 7.71
+rep 3 start 2026-12-05T09:31:10Z load 4.28 5.03 6.21
+aether rep 3 start 09:31:10 load 4.28
+aether-video rep 3 start 09:34:24 load 10.98
+vnc rep 3 start 09:37:39 load 9.68
+shadow rep 3 start 09:46:31 load 8.67
+weston rep 3 start 09:56:08 load 11.81
+rep 3 end 2026-12-05T10:03:02Z load 12.35 12.48 10.31

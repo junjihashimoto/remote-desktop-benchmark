@@ -1,0 +1,31 @@
+[19:59:28:475] [11410:00002c92] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Using /p is insecure
+[19:59:28:475] [11410:00002c92] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Passing credentials or secrets via command line might expose these in the process list
+[19:59:28:475] [11410:00002c92] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Consider using one of the following (more secure) alternatives:
+[19:59:28:475] [11410:00002c92] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /args-from: pipe in arguments from stdin, file, file descriptor or environment variable
+[19:59:28:475] [11410:00002c92] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /from-stdin pass the credential via stdin
+[19:59:28:475] [11410:00002c92] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - set environment variable FREERDP_ASKPASS to have a gui tool query for credentials
+[19:59:28:479] [11410:00002cab] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]:     : keycode: 0x08 -> no RDP scancode found
+[19:59:28:479] [11410:00002cab] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]: ZEHA: keycode: 0x5d -> no RDP scancode found
+[19:59:28:513] [11410:00002cab] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5aa7fd10d290]: *************************************************
+[19:59:28:513] [11410:00002cab] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5aa7fd10d290]: This build is using [runtime-check] build options:
+[19:59:28:513] [11410:00002cab] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5aa7fd10d290]: * 'WITH_VERBOSE_WINPR_ASSERT=ON'
+[19:59:28:513] [11410:00002cab] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5aa7fd10d290]: *
+[19:59:28:513] [11410:00002cab] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5aa7fd10d290]: [runtime-check] build options might slow down the application
+[19:59:28:513] [11410:00002cab] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5aa7fd10d290]: *************************************************
+[19:59:28:536] [11410:00002cab] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Certificate not checked, /cert:ignore in use.
+[19:59:28:536] [11410:00002cab] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] This prevents MITM attacks from being detected!
+[19:59:28:536] [11410:00002cab] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Avoid using this unless in a secure LAN (=no internet) environment
+[19:59:57:634] [11410:00002c92] [ERROR][com.freerdp.utils.signal] - [fsig_term_handler]: Caught signal 'Terminated' [15]
+[19:59:57:635] [11410:00002c92] [ERROR][com.freerdp.core] - [freerdp_abort_connect_context]: ERRCONNECT_CONNECT_CANCELLED [0x0002000B]
+fuse: writing device: Bad file descriptor
+[19:59:57:641] [11410:00002cab] [WARN][com.freerdp.client.common.cliprdr.file] - [cliprdr_file_session_terminate]: winpr_PathFileExists(/tmp/com.freerdp.client.cliprdr.11410) failed
+[19:59:57:643] [11410:00002cab] [WARN][com.freerdp.client.x11] - [xf_Pointer_get_window]: xf_Pointer: Invalid window
+[19:59:28:567] [11410:00002cab] [INFO][com.freerdp.gdi] - [gdi_init_ex]: Local framebuffer format  PIXEL_FORMAT_BGRX32
+[19:59:28:567] [11410:00002cab] [INFO][com.freerdp.gdi] - [gdi_init_ex]: Remote framebuffer format PIXEL_FORMAT_BGRA32
+[19:59:28:573] [11410:00002cab] [INFO][com.freerdp.channels.rdpsnd.client] - [rdpsnd_load_device_plugin]: [static] Loaded fake backend for rdpsnd
+[19:59:28:573] [11410:00002cab] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel ainput
+[19:59:28:573] [11410:00002cab] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel rdpgfx
+[19:59:28:573] [11410:00002cab] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel disp
+[19:59:28:573] [11410:00002cab] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel rdpsnd
+[19:59:57:635] [11410:00002c92] [INFO][com.freerdp.core] - [sig_abort_connect]: Signal Terminated [15], terminating session 0x5aa7fd10d290
+[19:59:57:635] [11410:00002c92] [INFO][com.freerdp.client.common.cliprdr.file] - [fuse_abort]: signal Terminated [15] aborting session

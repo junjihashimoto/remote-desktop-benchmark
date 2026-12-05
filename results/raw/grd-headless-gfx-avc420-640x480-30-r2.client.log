@@ -1,0 +1,31 @@
+[20:52:49:979] [568641:0008ad41] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Using /p is insecure
+[20:52:49:979] [568641:0008ad41] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Passing credentials or secrets via command line might expose these in the process list
+[20:52:49:979] [568641:0008ad41] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]: Consider using one of the following (more secure) alternatives:
+[20:52:49:979] [568641:0008ad41] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /args-from: pipe in arguments from stdin, file, file descriptor or environment variable
+[20:52:49:979] [568641:0008ad41] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - /from-stdin pass the credential via stdin
+[20:52:49:979] [568641:0008ad41] [WARN][com.freerdp.client.common.cmdline] - [warn_credential_args]:   - set environment variable FREERDP_ASKPASS to have a gui tool query for credentials
+[20:52:49:981] [568641:0008ad56] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]:     : keycode: 0x08 -> no RDP scancode found
+[20:52:49:981] [568641:0008ad56] [WARN][com.freerdp.client.x11] - [load_map_from_xkbfile]: ZEHA: keycode: 0x5d -> no RDP scancode found
+[20:52:50:001] [568641:0008ad56] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5ea5fca80290]: *************************************************
+[20:52:50:001] [568641:0008ad56] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5ea5fca80290]: This build is using [runtime-check] build options:
+[20:52:50:001] [568641:0008ad56] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5ea5fca80290]: * 'WITH_VERBOSE_WINPR_ASSERT=ON'
+[20:52:50:001] [568641:0008ad56] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5ea5fca80290]: *
+[20:52:50:001] [568641:0008ad56] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5ea5fca80290]: [runtime-check] build options might slow down the application
+[20:52:50:001] [568641:0008ad56] [WARN][com.freerdp.core.rdp] - [log_build_warn][0x5ea5fca80290]: *************************************************
+[20:52:50:039] [568641:0008ad56] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Certificate not checked, /cert:ignore in use.
+[20:52:50:039] [568641:0008ad56] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] This prevents MITM attacks from being detected!
+[20:52:50:039] [568641:0008ad56] [WARN][com.freerdp.crypto] - [tls_verify_certificate]: [DANGER] Avoid using this unless in a secure LAN (=no internet) environment
+[20:52:50:039] [568641:0008ad56] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5_parse_name (Configuration file does not specify default realm [-1765328160])
+[20:52:50:039] [568641:0008ad56] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5_parse_name (Configuration file does not specify default realm [-1765328160])
+[20:53:22:100] [568641:0008ad41] [ERROR][com.freerdp.utils.signal] - [fsig_term_handler]: Caught signal 'Terminated' [15]
+[20:53:22:100] [568641:0008ad41] [ERROR][com.freerdp.core] - [freerdp_abort_connect_context]: ERRCONNECT_CONNECT_CANCELLED [0x0002000B]
+[20:53:22:103] [568641:0008ad56] [WARN][com.freerdp.client.x11] - [xf_Pointer_get_window]: xf_Pointer: Invalid window
+[20:52:50:140] [568641:0008ad56] [INFO][com.freerdp.gdi] - [gdi_init_ex]: Local framebuffer format  PIXEL_FORMAT_BGRX32
+[20:52:50:140] [568641:0008ad56] [INFO][com.freerdp.gdi] - [gdi_init_ex]: Remote framebuffer format PIXEL_FORMAT_BGRA32
+[20:52:50:142] [568641:0008ad56] [INFO][com.freerdp.channels.rdpsnd.client] - [rdpsnd_load_device_plugin]: [static] Loaded fake backend for rdpsnd
+[20:52:50:142] [568641:0008ad56] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel ainput
+[20:52:50:142] [568641:0008ad56] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel rdpgfx
+[20:52:50:142] [568641:0008ad56] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel disp
+[20:52:50:142] [568641:0008ad56] [INFO][com.freerdp.channels.drdynvc.client] - [dvcman_load_addin]: Loading Dynamic Virtual Channel rdpsnd
+[20:53:22:100] [568641:0008ad41] [INFO][com.freerdp.core] - [sig_abort_connect]: Signal Terminated [15], terminating session 0x5ea5fca80290
+[20:53:22:100] [568641:0008ad56] [INFO][com.freerdp.client.common] - [client_auto_reconnect_ex]: Network disconnect!
